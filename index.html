@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<style>:root{color-scheme:light!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flycam cho Công an xã</title>
+<title>Flycam phục vụ an ninh trật tự</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -89,7 +90,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <circle cx="380" cy="420" r="9" fill="var(--route)"/><text x="230" y="395">Biên giới biển</text>
       <circle cx="960" cy="170" r="9" fill="var(--route)"/><text x="980" y="140">Rừng, cháy rừng</text>
       <circle cx="790" cy="450" r="9" fill="var(--route)"/><text x="830" y="510">Sự kiện, đông người</text>
-      <circle cx="640" cy="560" r="9" fill="var(--route)"/><text x="660" y="590">Trụ sở CA xã</text>
+      <circle cx="640" cy="560" r="9" fill="var(--route)"/><text x="660" y="590">Điểm cất cánh</text>
     </g>
     <g id="drone" style="offset-path:path('M640 560C580 470 470 470 380 420S300 300 420 250 700 200 900 160 1080 220 1000 330 860 420 780 450 700 520 640 560Z');offset-rotate:0deg">
       <rect x="-14" y="-4" width="28" height="8" rx="3" fill="var(--ink)"/>
@@ -98,15 +99,15 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </g>
   </svg>
   <div class="legend">
-    <h1>Chọn flycam cho Công an xã</h1>
-    <p class="verdict">Với khoảng 300 triệu, DJI Matrice 4T vẫn mạnh nhất. Nếu không dùng hàng Trung Quốc, có hai hướng: UAV Việt Nam (MiSmart, Grobot) hoặc Parrot ANAFI USA, nhưng camera nhiệt của Parrot yếu hơn.</p>
+    <h1>Flycam phục vụ an ninh trật tự</h1>
+    <p class="verdict">So sánh 9 dòng flycam chuyên dụng có camera nhiệt cho bốn nhiệm vụ an ninh trật tự, biên giới biển và phòng cháy rừng. Hàng Trung Quốc mạnh nhất trên giá tiền. Hàng Việt Nam và hàng Mỹ, châu Âu phù hợp đơn vị cần thiết bị không xuất xứ Trung Quốc.</p>
     <div class="keys"><span>ANTT sự kiện chính trị</span><span>Biên giới biển</span><span>Đông người, biểu tình</span><span>Rừng, PCCC</span></div>
-    <p class="small" style="margin:10px 0 0">Khảo sát ngày 02/12/2026 · Mốc so sánh: xã Phú Mỡ mua 1 DJI M4T + 3 pin, 298.981.800 đ</p>
+    <p class="small" style="margin:10px 0 0">Cập nhật 02/12/2026 · Giá tham khảo, không phải báo giá chính thức</p>
   </div>
 </header>
 
 <nav class="scroll" aria-label="Mục lục">
-  <a href="#yeu-cau">Yêu cầu</a><a href="#so-sanh">So sánh</a><a href="#viet-nam">Hàng Việt Nam</a><a href="#my-chau-au">Mỹ, châu Âu</a><a href="#trung-quoc">Trung Quốc</a><a href="#de-xuat">Đề xuất</a><a href="#link">Link khảo giá</a>
+  <a href="#yeu-cau">Yêu cầu</a><a href="#so-sanh">So sánh</a><a href="#viet-nam">Hàng Việt Nam</a><a href="#my-chau-au">Mỹ, châu Âu</a><a href="#trung-quoc">Trung Quốc</a><a href="#de-xuat">Gợi ý chọn</a><a href="#link">Link khảo giá</a>
 </nav>
 
 <main>
@@ -133,7 +134,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <button type="button" data-f="cn" aria-pressed="false">Trung Quốc</button>
   </div>
   <div class="scroll"><table class="stack" id="cmp">
-    <thead><tr><th>Mẫu máy</th><th>Xuất xứ</th><th>Bay</th><th>Camera nhiệt</th><th>Zoom, camera ngày</th><th>Gió, chống nước</th><th>Điểm mạnh cho CA xã</th><th>Giá tham khảo</th></tr></thead>
+    <thead><tr><th>Mẫu máy</th><th>Xuất xứ</th><th>Bay</th><th>Camera nhiệt</th><th>Zoom, camera ngày</th><th>Gió, chống nước</th><th>Điểm mạnh</th><th>Giá tham khảo</th></tr></thead>
     <tbody></tbody>
   </table></div>
 </div></section>
@@ -141,12 +142,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band" style="background:var(--panel);border-block:1px solid var(--rule)"><div class="wrap" id="groups"></div></section>
 
 <section class="band" id="de-xuat"><div class="wrap">
-  <h2>Ba phương án để trình</h2>
-  <p>Xếp theo mức đáp ứng yêu cầu "không dùng hàng Trung Quốc".</p>
+  <h2>Gợi ý lựa chọn theo tiêu chí</h2>
+  <p>Tùy tiêu chí ưu tiên của đơn vị:</p>
   <ol class="rec">
-    <li><strong>UAV Việt Nam (MiSmart hoặc Grobot).</strong> Hợp nhất với lực lượng Công an và đã có tiền lệ ở CA Hà Nội. Khi làm thầu còn được ưu đãi hàng sản xuất trong nước. Khi xin báo giá cần hỏi rõ: có camera nhiệt đo nhiệt độ không, kháng gió bao nhiêu m/s, chuẩn IP, thời gian bay. Nên xin bay demo trên biển.</li>
-    <li><strong>Parrot ANAFI USA GOV.</strong> Là máy Mỹ duy nhất vừa khoảng 300 triệu. Máy đủ cho nhiệm vụ ANTT và đám đông. Điểm yếu là camera nhiệt 320×256, kém cho cháy rừng, và không có sẵn loa, đèn.</li>
-    <li><strong>DJI Matrice 4T, hoặc M30T nếu bay biển nhiều.</strong> Mạnh nhất trong tầm tiền và đã có hồ sơ mẫu từ Phú Mỡ. Chỉ đưa ra khi sếp chấp nhận xuất xứ.</li>
+    <li><strong>Ưu tiên hàng sản xuất trong nước: MiSmart hoặc Grobot.</strong> Đã triển khai giám sát trật tự đô thị thực tế tại Hà Nội, được ưu đãi hàng trong nước khi đấu thầu. Khi xin báo giá cần hỏi rõ: có camera nhiệt đo nhiệt độ không, kháng gió bao nhiêu m/s, chuẩn IP, thời gian bay. Nên xin bay demo trên biển.</li>
+    <li><strong>Không dùng xuất xứ Trung Quốc, ngân sách khoảng 300 triệu: Parrot ANAFI USA GOV.</strong> Là máy Mỹ duy nhất trong tầm giá này. Máy đủ cho nhiệm vụ ANTT và đám đông. Điểm yếu là camera nhiệt 320×256, kém cho cháy rừng, và không có sẵn loa, đèn.</li>
+    <li><strong>Ưu tiên hiệu năng trên giá tiền: DJI Matrice 4T, hoặc M30T nếu bay biển nhiều.</strong> Đủ cả 4 nhiệm vụ với chi phí thấp nhất, phụ kiện loa, đèn có sẵn.</li>
   </ol>
   <div class="ref">
     <h3>Lưu ý khi lập hồ sơ</h3>
@@ -168,13 +169,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 </main>
 
-<footer class="band small"><div class="wrap">Tổng hợp từ thông số hãng, trang bán hàng và báo chí. Mốc so sánh lấy từ Quyết định chỉ định thầu thiết bị bay của Phòng Kinh tế xã Phú Mỡ (2026). Tài liệu tham khảo nội bộ, không phải báo giá chính thức.</div></footer>
+<footer class="band small"><div class="wrap">Tổng hợp từ thông số hãng, trang bán hàng và báo chí. Giá mang tính tham khảo, không phải báo giá chính thức.</div></footer>
 
 <script>
 {
 const O={vn:['vn','Việt Nam'],west:['west','Mỹ / châu Âu'],cn:['cn','Trung Quốc']};
 const M=[
- {n:'DJI Matrice 4T',o:'cn',f:'49 phút',t:'640×512 (siêu phân giải 1280×1024), đo −20…550°C',z:'3 camera 48 MP, zoom lai 112×, laser 1.800 m',w:'Kháng gió 12 m/s',s:'Đủ 4 nhiệm vụ; loa AS1, đèn AL1 gắn thêm; nặng 1,2 kg',p:'156–199 tr (lẻ); Phú Mỡ 275,8 tr qua thầu'},
+ {n:'DJI Matrice 4T',o:'cn',f:'49 phút',t:'640×512 (siêu phân giải 1280×1024), đo −20…550°C',z:'3 camera 48 MP, zoom lai 112×, laser 1.800 m',w:'Kháng gió 12 m/s',s:'Đủ 4 nhiệm vụ; loa AS1, đèn AL1 gắn thêm; nặng 1,2 kg',p:'156–199 tr (giá lẻ trong nước)'},
  {n:'DJI Matrice 30T',o:'cn',f:'41 phút',t:'640×512, đo nhiệt',z:'Zoom 48 MP, laser 1.200 m',w:'Gió 15 m/s, IP55',s:'Chịu mưa gió tốt hơn M4T, hợp bay biển',p:'Liên hệ; ~250 tr ($9.600)'},
  {n:'DJI M350 RTK + Zenmuse H30T',o:'cn',f:'55 phút',t:'1280×1024',z:'Zoom lớn, laser, nhìn đêm',w:'IP55, truyền 20 km',s:'Cao cấp nhất, gắn được nhiều tải',p:'Từ ~420 tr'},
  {n:'Autel EVO Max 4T (XE / V2)',o:'cn',f:'42 phút',t:'640×512',z:'Zoom quang 10×, laser',w:'IP43; radar, chống nhiễu, bay khi mất GPS',s:'Rẻ hơn DJI cùng tầm',p:'~135–235 tr ($5.200–9.000)'},
@@ -182,7 +183,7 @@ const M=[
  {n:'Parrot ANAFI UKR GOV',o:'west',f:'38 phút (70 phút pin XLR)',t:'640×512, không đo nhiệt',z:'Zoom 35×',w:'Chống nhiễu, bay khi mất GNSS',s:'Bay lâu, chống nhiễu cấp quân sự',p:'~440 tr ($16.900)'},
  {n:'Skydio X10 (VT300-L)',o:'west',f:'40 phút',t:'FLIR Boson+ 640×512, đo nhiệt',z:'64 MP + 50 MP, đèn 22 lux',w:'IP55; NightSense bay đêm tự động',s:'AI tránh vật cản tốt nhất, có 5G',p:'~550 tr (kit $21.000)'},
  {n:'RTR HERA + HeraSight LR',o:'vn',f:'46 phút (mang 2,6 kg)',t:'FLIR Boson+ 640×512',z:'Sony 61 MP, laser, AI Nvidia',w:'Gió 14 m/s, tầm 11 km',s:'Sản xuất tại VN, tải 15 kg, nhiều cảm biến',p:'650–900 tr ($25.000–35.000)'},
- {n:'MiSmart / Grobot',o:'vn',f:'Chưa công bố',t:'Có cảm biến hồng ngoại',z:'Zoom quang 40× (MiSmart)',w:'Đã bay thực tế ở Hà Nội',s:'CA Hà Nội đang dùng; Grobot có loa, thả quả khói, AI 24 hành vi',p:'Xin báo giá'}
+ {n:'MiSmart / Grobot',o:'vn',f:'Chưa công bố',t:'Có cảm biến hồng ngoại',z:'Zoom quang 40× (MiSmart)',w:'Đã bay thực tế ở Hà Nội',s:'Đã triển khai thực tế tại Hà Nội; Grobot có loa, thả quả khói, AI 24 hành vi',p:'Xin báo giá'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=o=>`<span class="tag ${O[o][0]}">${O[o][1]}</span>`;
@@ -192,8 +193,8 @@ render('all');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
 
 const G=[
- {id:'viet-nam',o:'vn',h:'Hàng Việt Nam',lead:'Hợp ý sếp nhất. Đổi lại, gần như không có giá niêm yết và thông số công khai còn ít.',c:[
-  {h:'MiSmart (Sparrow) và Grobot',l:['Hai đơn vị làm UAV cho đợt CA Hà Nội thử nghiệm giám sát ANTT từ tháng 6/2026.','Cụm camera có zoom quang 40× và cảm biến hồng ngoại để ghi hình ban đêm. Chưa rõ có camera nhiệt đo nhiệt độ không.','Grobot trực thuộc Cục A05 (Bộ Công an). UAV có AI nhận diện 24 hành vi, thả quả khói, quả nổ chữa cháy, phát loa.','Phù hợp ANTT, đám đông, PCCC. Chưa có số liệu về kháng gió hay bay trên biển.']},
+ {id:'viet-nam',o:'vn',h:'Hàng Việt Nam',lead:'Sản xuất trong nước, được ưu đãi khi đấu thầu. Ít giá niêm yết và thông số công khai, cần liên hệ nhà sản xuất để có báo giá.',c:[
+  {h:'MiSmart (Sparrow) và Grobot',l:['Hai đơn vị làm UAV cho đợt thử nghiệm UAV giám sát an ninh trật tự tại Hà Nội từ tháng 6/2026.','Cụm camera có zoom quang 40× và cảm biến hồng ngoại để ghi hình ban đêm. Chưa rõ có camera nhiệt đo nhiệt độ không.','UAV Grobot có AI nhận diện 24 hành vi, thả quả khói, quả nổ chữa cháy, phát loa.','Phù hợp ANTT, đám đông, PCCC. Chưa có số liệu về kháng gió hay bay trên biển.']},
   {h:'RTR HERA, sản xuất tại TP.HCM',l:['Drone hạng nặng gấp gọn vào ba lô, tải 15 kg, mang 4 cảm biến cùng lúc, đạt chuẩn NDAA của Mỹ.','Bay 46 phút khi mang 2,6 kg, chịu gió 14 m/s, điều khiển xa 11 km.','Đầu HeraSight LR có Sony 61 MP, camera nhiệt Boson+ 640×512, laser và AI.','Gói trọn bộ $25.000–35.000, vượt xa ngân sách và to hơn nhu cầu cấp xã.']},
   {h:'Viettel',l:['Dòng UAV hiện có chủ yếu là quân sự hoặc cánh bằng tầm xa. Chưa thấy mẫu nhỏ bán cho cấp xã.']}]},
  {id:'my-chau-au',o:'west',h:'Hàng Mỹ, châu Âu',lead:'Nhóm này đạt chuẩn NDAA hoặc Blue UAS. Giá gấp khoảng 1,5–3 lần DJI cùng tầm, phải nhập qua đơn vị thương mại.',c:[
