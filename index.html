@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flycam cho Công an xã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: báo cáo khảo sát, rõ ràng, đi thẳng vào kết luận
+   IDEA: tấm bản đồ tuần tra — biển, bờ, rừng, đường bay
+   PICTURE: bản đồ SVG vùng ven biển với đường bay flycam qua 4 điểm nhiệm vụ
+   COLOUR and TYPE: biển #bfe3ee, đất #fbfbf2, đồng mức nâu #a8551b, mực #13242e, đường bay magenta #d6127e; Overpass
+   LAYOUT: bản đồ tràn khung, chữ đặt trong ô chú giải như legend bản đồ; sau đó bảng, nhóm, đề xuất, link */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef1);--sea:light-dark(#bfe3ee,#133241);
+--land:light-dark(#fbfbf2,#16262e);--line:light-dark(#a8551b,#d08a52);--route:light-dark(#d6127e,#ff4fa8);
+--mute:light-dark(#4b5b63,#9fb1b9);--rule:light-dark(#d9d7c8,#2a3d47);--panel:light-dark(#ffffff,#10232c);--forest:light-dark(#cfe3c4,#1d3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--route)}a:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.small{font-size:13px;color:var(--mute)}
+.hero{position:relative;background:var(--sea);padding:0;overflow:hidden}
+.map{display:block;width:100%;height:clamp(420px,62vh,620px)}
+.legend{position:absolute;left:max(5vw,16px);top:clamp(20px,4vw,48px);max-width:min(520px,calc(100% - 32px));background:var(--panel);border:1px solid var(--rule);padding:22px 24px;box-shadow:0 10px 30px rgba(19,36,46,.12)}
+.legend .verdict{font-size:17px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--mute)}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--route);vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;border-bottom:1px solid var(--rule);padding:12px max(5vw,16px);font-weight:600;background:var(--bg)}
+nav.scroll a{color:var(--ink);text-decoration:none;flex:none}nav.scroll a:hover{color:var(--route)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:22px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td.name{font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.vn{background:#d6127e1f;color:var(--route)}.west{background:#2b6c8a24;color:light-dark(#1f5873,#8cc7e2)}.cn{background:#a8551b24;color:var(--line)}
+.price{white-space:nowrap;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin-bottom:4px}
+.group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:36px 0 14px}
+.group-head h2{margin:0}
+ol.rec{padding-left:22px;max-width:80ch}ol.rec li{margin-bottom:12px}
+.ref{background:var(--panel);border:1px solid var(--rule);padding:16px 20px;max-width:80ch}
+.links td a{display:inline-block;margin:2px 10px 2px 0}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:600px){.legend{position:static;max-width:none;box-shadow:none;border-left:0;border-right:0}.map{height:300px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#drone{animation:fly 14s linear infinite}}
+@keyframes fly{to{offset-distance:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="map" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bản đồ minh họa vùng ven biển, rừng và khu dân cư với đường bay tuần tra của flycam qua bốn điểm nhiệm vụ">
+    <defs>
+      <pattern id="trees" width="26" height="22" patternUnits="userSpaceOnUse"><path d="M13 3l7 12H6z" fill="var(--line)" opacity=".28"/></pattern>
+    </defs>
+    <rect width="1200" height="620" fill="var(--sea)"/>
+    <path d="M520 0H1200V620H430C470 560 420 500 470 440S560 360 520 290 600 180 560 110 540 40 520 0Z" fill="var(--land)"/>
+    <g fill="none" stroke="var(--line)" stroke-width="1.2" opacity=".55">
+      <path d="M600 0C640 70 610 140 650 200S620 330 680 380 600 500 560 620"/>
+      <path d="M720 0C750 90 720 160 770 230S740 360 800 420 740 540 720 620"/>
+      <path d="M860 0C880 100 850 190 900 260S880 400 930 460 880 560 880 620"/>
+    </g>
+    <path d="M820 40C930 20 1150 50 1180 160S1100 330 980 300 800 240 790 160 760 60 820 40Z" fill="var(--forest)"/>
+    <path d="M820 40C930 20 1150 50 1180 160S1100 330 980 300 800 240 790 160 760 60 820 40Z" fill="url(#trees)"/>
+    <g fill="var(--ink)" opacity=".75"><rect x="760" y="430" width="16" height="12"/><rect x="784" y="446" width="20" height="14"/><rect x="812" y="428" width="14" height="12"/><rect x="740" y="456" width="18" height="12"/><rect x="800" y="470" width="16" height="11"/></g>
+    <g stroke="var(--ink)" stroke-width="1" opacity=".35" fill="none"><path d="M180 520h60M200 540h80M140 500h40"/></g>
+    <path id="route" d="M640 560C580 470 470 470 380 420S300 300 420 250 700 200 900 160 1080 220 1000 330 860 420 780 450 700 520 640 560Z" fill="none" stroke="var(--route)" stroke-width="3" stroke-dasharray="10 8"/>
+    <g font-family="Overpass,sans-serif" font-size="15" font-weight="700" fill="var(--ink)">
+      <circle cx="380" cy="420" r="9" fill="var(--route)"/><text x="230" y="395">Biên giới biển</text>
+      <circle cx="960" cy="170" r="9" fill="var(--route)"/><text x="980" y="140">Rừng, cháy rừng</text>
+      <circle cx="790" cy="450" r="9" fill="var(--route)"/><text x="830" y="510">Sự kiện, đông người</text>
+      <circle cx="640" cy="560" r="9" fill="var(--route)"/><text x="660" y="590">Trụ sở CA xã</text>
+    </g>
+    <g id="drone" style="offset-path:path('M640 560C580 470 470 470 380 420S300 300 420 250 700 200 900 160 1080 220 1000 330 860 420 780 450 700 520 640 560Z');offset-rotate:0deg">
+      <rect x="-14" y="-4" width="28" height="8" rx="3" fill="var(--ink)"/>
+      <g fill="var(--ink)"><circle cx="-16" cy="-8" r="7" opacity=".35"/><circle cx="16" cy="-8" r="7" opacity=".35"/><circle cx="-16" cy="8" r="7" opacity=".35"/><circle cx="16" cy="8" r="7" opacity=".35"/></g>
+      <circle r="3" fill="var(--route)"/>
+    </g>
+  </svg>
+  <div class="legend">
+    <h1>Chọn flycam cho Công an xã</h1>
+    <p class="verdict">Với khoảng 300 triệu, DJI Matrice 4T vẫn mạnh nhất. Nếu không dùng hàng Trung Quốc, có hai hướng: UAV Việt Nam (MiSmart, Grobot) hoặc Parrot ANAFI USA, nhưng camera nhiệt của Parrot yếu hơn.</p>
+    <div class="keys"><span>ANTT sự kiện chính trị</span><span>Biên giới biển</span><span>Đông người, biểu tình</span><span>Rừng, PCCC</span></div>
+    <p class="small" style="margin:10px 0 0">Khảo sát ngày 02/12/2026 · Mốc so sánh: xã Phú Mỡ mua 1 DJI M4T + 3 pin, 298.981.800 đ</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Mục lục">
+  <a href="#yeu-cau">Yêu cầu</a><a href="#so-sanh">So sánh</a><a href="#viet-nam">Hàng Việt Nam</a><a href="#my-chau-au">Mỹ, châu Âu</a><a href="#trung-quoc">Trung Quốc</a><a href="#de-xuat">Đề xuất</a><a href="#link">Link khảo giá</a>
+</nav>
+
+<main>
+<section class="band" id="yeu-cau"><div class="wrap">
+  <h2>Bốn nhiệm vụ quy ra tiêu chí kỹ thuật</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Nhiệm vụ</th><th>Tiêu chí cần có</th></tr></thead>
+    <tbody>
+      <tr><td class="name">ANTT sự kiện chính trị</td><td>Zoom lớn để quan sát từ xa, ghi hình 4K làm chứng cứ, đèn chiếu và loa</td></tr>
+      <tr><td class="name">Biên giới biển, bay trên biển</td><td>Kháng gió từ 12 m/s, có chuẩn chống nước IP, tầm truyền xa, bay lâu, tự quay về khi mất sóng</td></tr>
+      <tr><td class="name">Tập trung đông người, khiếu kiện, biểu tình</td><td>Zoom xa để bay cao, không gây chú ý; có loa; truyền hình trực tiếp về chỉ huy; AI nhận diện người, xe</td></tr>
+      <tr><td class="name">Rừng, cháy rừng, PCCC</td><td>Camera nhiệt 640×512 trở lên có đo nhiệt độ, nhìn đêm, đo xa bằng laser để lấy tọa độ đám cháy</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="so-sanh" style="padding-top:0"><div class="wrap">
+  <h2>Bảng so sánh 9 dòng máy</h2>
+  <p class="small">Giá nước ngoài quy đổi khoảng 26.100 đ/USD, chưa gồm thuế nhập khẩu, vận chuyển, VAT. Giá thực tế về Việt Nam sẽ cao hơn.</p>
+  <div class="filters" role="group" aria-label="Lọc theo xuất xứ">
+    <button type="button" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" data-f="vn" aria-pressed="false">Việt Nam</button>
+    <button type="button" data-f="west" aria-pressed="false">Mỹ, châu Âu</button>
+    <button type="button" data-f="cn" aria-pressed="false">Trung Quốc</button>
+  </div>
+  <div class="scroll"><table class="stack" id="cmp">
+    <thead><tr><th>Mẫu máy</th><th>Xuất xứ</th><th>Bay</th><th>Camera nhiệt</th><th>Zoom, camera ngày</th><th>Gió, chống nước</th><th>Điểm mạnh cho CA xã</th><th>Giá tham khảo</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="background:var(--panel);border-block:1px solid var(--rule)"><div class="wrap" id="groups"></div></section>
+
+<section class="band" id="de-xuat"><div class="wrap">
+  <h2>Ba phương án để trình</h2>
+  <p>Xếp theo mức đáp ứng yêu cầu "không dùng hàng Trung Quốc".</p>
+  <ol class="rec">
+    <li><strong>UAV Việt Nam (MiSmart hoặc Grobot).</strong> Hợp nhất với lực lượng Công an và đã có tiền lệ ở CA Hà Nội. Khi làm thầu còn được ưu đãi hàng sản xuất trong nước. Khi xin báo giá cần hỏi rõ: có camera nhiệt đo nhiệt độ không, kháng gió bao nhiêu m/s, chuẩn IP, thời gian bay. Nên xin bay demo trên biển.</li>
+    <li><strong>Parrot ANAFI USA GOV.</strong> Là máy Mỹ duy nhất vừa khoảng 300 triệu. Máy đủ cho nhiệm vụ ANTT và đám đông. Điểm yếu là camera nhiệt 320×256, kém cho cháy rừng, và không có sẵn loa, đèn.</li>
+    <li><strong>DJI Matrice 4T, hoặc M30T nếu bay biển nhiều.</strong> Mạnh nhất trong tầm tiền và đã có hồ sơ mẫu từ Phú Mỡ. Chỉ đưa ra khi sếp chấp nhận xuất xứ.</li>
+  </ol>
+  <div class="ref">
+    <h3>Lưu ý khi lập hồ sơ</h3>
+    <ul>
+      <li>Bay trên biển gió mạnh: ưu tiên máy kháng gió 12–15 m/s và có chuẩn IP. Máy nhỏ dưới 1 kg sẽ trôi nhiều hơn.</li>
+      <li>Nên mua thêm 3–4 pin, cộng loa và đèn nếu dùng cho đám đông. Tính thêm chi phí đào tạo phi công và thủ tục cấp phép bay theo quy định hiện hành.</li>
+      <li>Hàng Mỹ, Pháp chưa có đại lý chính hãng ở Việt Nam, nên bảo hành sẽ lâu và tốn kém. Cần hỏi bên nhập khẩu về giấy phép xuất khẩu và CO/CQ.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="link" style="padding-top:0"><div class="wrap">
+  <h2>Link khảo giá và xem ảnh sản phẩm</h2>
+  <p class="small">Giá lấy tại thời điểm tra cứu (12/2026), có thể đã thay đổi.</p>
+  <div class="scroll"><table class="stack links" id="lnk">
+    <thead><tr><th>Mẫu máy</th><th>Báo giá, shop</th><th>Trang hãng, thông số</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div></section>
+</main>
+
+<footer class="band small"><div class="wrap">Tổng hợp từ thông số hãng, trang bán hàng và báo chí. Mốc so sánh lấy từ Quyết định chỉ định thầu thiết bị bay của Phòng Kinh tế xã Phú Mỡ (2026). Tài liệu tham khảo nội bộ, không phải báo giá chính thức.</div></footer>
+
+<script>
+{
+const O={vn:['vn','Việt Nam'],west:['west','Mỹ / châu Âu'],cn:['cn','Trung Quốc']};
+const M=[
+ {n:'DJI Matrice 4T',o:'cn',f:'49 phút',t:'640×512 (siêu phân giải 1280×1024), đo −20…550°C',z:'3 camera 48 MP, zoom lai 112×, laser 1.800 m',w:'Kháng gió 12 m/s',s:'Đủ 4 nhiệm vụ; loa AS1, đèn AL1 gắn thêm; nặng 1,2 kg',p:'156–199 tr (lẻ); Phú Mỡ 275,8 tr qua thầu'},
+ {n:'DJI Matrice 30T',o:'cn',f:'41 phút',t:'640×512, đo nhiệt',z:'Zoom 48 MP, laser 1.200 m',w:'Gió 15 m/s, IP55',s:'Chịu mưa gió tốt hơn M4T, hợp bay biển',p:'Liên hệ; ~250 tr ($9.600)'},
+ {n:'DJI M350 RTK + Zenmuse H30T',o:'cn',f:'55 phút',t:'1280×1024',z:'Zoom lớn, laser, nhìn đêm',w:'IP55, truyền 20 km',s:'Cao cấp nhất, gắn được nhiều tải',p:'Từ ~420 tr'},
+ {n:'Autel EVO Max 4T (XE / V2)',o:'cn',f:'42 phút',t:'640×512',z:'Zoom quang 10×, laser',w:'IP43; radar, chống nhiễu, bay khi mất GPS',s:'Rẻ hơn DJI cùng tầm',p:'~135–235 tr ($5.200–9.000)'},
+ {n:'Parrot ANAFI USA / GOV',o:'west',f:'32 phút',t:'FLIR Boson 320×256',z:'Zoom 32×, nhìn người từ 2 km',w:'Gió 14,7 m/s, IP53',s:'Không phải hàng TQ, mã hóa dữ liệu, vừa ngân sách',p:'~185–365 tr ($7.000–14.000)'},
+ {n:'Parrot ANAFI UKR GOV',o:'west',f:'38 phút (70 phút pin XLR)',t:'640×512, không đo nhiệt',z:'Zoom 35×',w:'Chống nhiễu, bay khi mất GNSS',s:'Bay lâu, chống nhiễu cấp quân sự',p:'~440 tr ($16.900)'},
+ {n:'Skydio X10 (VT300-L)',o:'west',f:'40 phút',t:'FLIR Boson+ 640×512, đo nhiệt',z:'64 MP + 50 MP, đèn 22 lux',w:'IP55; NightSense bay đêm tự động',s:'AI tránh vật cản tốt nhất, có 5G',p:'~550 tr (kit $21.000)'},
+ {n:'RTR HERA + HeraSight LR',o:'vn',f:'46 phút (mang 2,6 kg)',t:'FLIR Boson+ 640×512',z:'Sony 61 MP, laser, AI Nvidia',w:'Gió 14 m/s, tầm 11 km',s:'Sản xuất tại VN, tải 15 kg, nhiều cảm biến',p:'650–900 tr ($25.000–35.000)'},
+ {n:'MiSmart / Grobot',o:'vn',f:'Chưa công bố',t:'Có cảm biến hồng ngoại',z:'Zoom quang 40× (MiSmart)',w:'Đã bay thực tế ở Hà Nội',s:'CA Hà Nội đang dùng; Grobot có loa, thả quả khói, AI 24 hành vi',p:'Xin báo giá'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=o=>`<span class="tag ${O[o][0]}">${O[o][1]}</span>`;
+const body=document.querySelector('#cmp tbody');
+const render=f=>{body.innerHTML=M.filter(m=>f==='all'||m.o===f).map(m=>`<tr><td class="name">${esc(m.n)}</td><td>${tag(m.o)}</td><td>${esc(m.f)}</td><td>${esc(m.t)}</td><td>${esc(m.z)}</td><td>${esc(m.w)}</td><td>${esc(m.s)}</td><td class="price">${esc(m.p)}</td></tr>`).join('')};
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+
+const G=[
+ {id:'viet-nam',o:'vn',h:'Hàng Việt Nam',lead:'Hợp ý sếp nhất. Đổi lại, gần như không có giá niêm yết và thông số công khai còn ít.',c:[
+  {h:'MiSmart (Sparrow) và Grobot',l:['Hai đơn vị làm UAV cho đợt CA Hà Nội thử nghiệm giám sát ANTT từ tháng 6/2026.','Cụm camera có zoom quang 40× và cảm biến hồng ngoại để ghi hình ban đêm. Chưa rõ có camera nhiệt đo nhiệt độ không.','Grobot trực thuộc Cục A05 (Bộ Công an). UAV có AI nhận diện 24 hành vi, thả quả khói, quả nổ chữa cháy, phát loa.','Phù hợp ANTT, đám đông, PCCC. Chưa có số liệu về kháng gió hay bay trên biển.']},
+  {h:'RTR HERA, sản xuất tại TP.HCM',l:['Drone hạng nặng gấp gọn vào ba lô, tải 15 kg, mang 4 cảm biến cùng lúc, đạt chuẩn NDAA của Mỹ.','Bay 46 phút khi mang 2,6 kg, chịu gió 14 m/s, điều khiển xa 11 km.','Đầu HeraSight LR có Sony 61 MP, camera nhiệt Boson+ 640×512, laser và AI.','Gói trọn bộ $25.000–35.000, vượt xa ngân sách và to hơn nhu cầu cấp xã.']},
+  {h:'Viettel',l:['Dòng UAV hiện có chủ yếu là quân sự hoặc cánh bằng tầm xa. Chưa thấy mẫu nhỏ bán cho cấp xã.']}]},
+ {id:'my-chau-au',o:'west',h:'Hàng Mỹ, châu Âu',lead:'Nhóm này đạt chuẩn NDAA hoặc Blue UAS. Giá gấp khoảng 1,5–3 lần DJI cùng tầm, phải nhập qua đơn vị thương mại.',c:[
+  {h:'Parrot ANAFI USA / GOV',l:['Sản xuất tại Mỹ, nằm trong danh sách Blue sUAS.','Zoom 32× nhìn rõ người từ khoảng 2 km. Camera nhiệt FLIR Boson, dải đo −40 đến +150°C.','Bay 32 phút, gió 14,7 m/s, IP53. Bản GOV mã hóa thẻ nhớ chuẩn AES-XTS 512-bit.','Điểm yếu: camera nhiệt chỉ 320×256. Giá $7.000–14.000.']},
+  {h:'Parrot ANAFI UKR GOV',l:['Camera nhiệt 640×512 (≤60 mK, không đo nhiệt độ), zoom 35×.','Bay 38 phút, hoặc 70 phút với pin XLR.','Dẫn đường quang học khi mất GNSS, chống gây nhiễu. Giá khoảng $16.900.']},
+  {h:'Skydio X10',l:['Camera nhiệt FLIR Boson+ 640×512, độ nhạy dưới 30 mK, có đo nhiệt độ. Thêm camera 64 MP và 50 MP.','NightSense tự bay đêm và tránh vật cản, có 5G, IP55, nằm trong danh sách Blue UAS.','Kit khoảng $21.000, vượt ngân sách. Teledyne FLIR SIRAS đã ngừng bán từ 31/8/2025.']}]},
+ {id:'trung-quoc',o:'cn',h:'Hàng Trung Quốc',lead:'Mạnh nhất trên đồng tiền: khoảng 160–200 triệu đã đủ 4 nhiệm vụ. Điểm trừ là xuất xứ và mối lo về dữ liệu.',c:[
+  {h:'DJI Matrice 4T',l:['3 camera 48 MP (24 / 70 / 168 mm), zoom lai 112×, laser 1.800 m.','Camera nhiệt 640×512, siêu phân giải 1280×1024, đo −20…550°C, sai số ±2°C. Có đèn NIR và chế độ chụp đêm.','Bay 49 phút, gió 12 m/s, truyền O4 xa 25 km (FCC) hoặc 12 km (CE), có RTK.','Phụ kiện an ninh: loa AS1, đèn rọi AL1 32W.']},
+  {h:'DJI Matrice 30T',l:['Camera zoom 48 MP, góc rộng 12 MP, nhiệt 640×512, laser 1.200 m.','IP55, bay 41 phút, gió 15 m/s. Dòng cũ hơn M4T nhưng hợp bay biển.']},
+  {h:'DJI M350 RTK + H30T',l:['Bay 55 phút, IP55, truyền 20 km, tải 2,7 kg. Lắp được nhiều loại tải.','To, nặng, đắt; hợp cấp tỉnh hơn cấp xã.']},
+  {h:'Autel EVO Max 4T',l:['Camera nhiệt 640×512, zoom quang 10×, laser, bay 42 phút, IP43.','Radar và camera tránh vật cản, chống nhiễu, bay khi mất GPS, mạng A-Mesh.','Giá ở Mỹ $5.200–9.000. Chưa thấy đại lý niêm yết giá ở Việt Nam.']}]}
+];
+document.getElementById('groups').innerHTML=G.map(g=>`<div id="${g.id}"><div class="group-head"><h2>${esc(g.h)}</h2>${tag(g.o)}</div><p>${esc(g.lead)}</p><div class="grid">${g.c.map(c=>`<div class="card"><h3>${esc(c.h)}</h3><ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('');
+
+const L=[
+ ['DJI Matrice 4T',[['Anh Đức Digital – 177 tr','https://anhducdigital.vn/flycam-dji-matrice-4t-chinh-hang-p28050.html'],['zShop – 177 tr','https://zshop.vn/dji-matrice-4t.html'],['Quang Minh – 177 tr','https://quangminhmobile.com/dji-matrice-4t-universal-edition/'],['Flycamgiare – 175–199 tr, đủ VAT','https://flycamgiare.vn/dji-matrice-4t/'],['Sundrone – 156 tr','https://sundrone.vn/san-pham/dji-matrice-4t/'],['Xoăn Store – Plus Combo 250 tr','https://xoanstore.vn/dji-matrice-4t-plus-combo']],[['DJI Enterprise','https://enterprise.dji.com/it/matrice-4-series'],['Thông số DJI','https://www.dji.com/support/product/matrice-4-series'],['Bộ Public Safety có loa, đèn','https://www.adorama.com/dji-matrice-4t-drone-public-safety-bundle-thermal-camera/p/djimatriceaa']]],
+ ['DJI Matrice 30T',[['Máy Ảnh Việt Nam – liên hệ','https://mayanhvietnam.com/san-pham/dji-matrice-30_drone-cong-nghiep-230213185047976'],['DSLRPros – $9.637','https://dslrpros.com/dji-matrice-30t-drone-care-plus.html']],[['COPTRZ','https://coptrz.com/shop/drones/dji-matrice-series/dji-matrice-30t/']]],
+ ['DJI M350 RTK + H30T',[['Doran Gadget – Rp 262,75 tr','https://dorangadget.com/product/dji-matrice-350-rtk-dji-zenmuse-h30t/'],['Adorama','https://www.adorama.com/djicpen535b2.html']],[['DJI M350 RTK','https://dji.com/matrice-350-rtk']]],
+ ['Autel EVO Max 4T',[['Autelpilot – từ $5.199','https://www.autelpilot.com/collections/autel-evo-max-series'],['Dronefly – $8.999','https://www.dronefly.com/products/autel-evo-max-4t-xe'],['Advexure','https://advexure.com/products/autel-evo-max-4t-xe']],[['B&H thông số','https://www.bhphotovideo.com/c/product/1903265-REG/autel_robotics_102003216_evo_max_4t_xe.html']]],
+ ['Parrot ANAFI USA / GOV',[['Adorama – $7.000','https://www.adorama.com/parpf72821ba.html'],['Advexure GOV – $14.000','https://advexure.com/collections/all/products/parrot-anafi-usa-gov-edition']],[['Parrot ANAFI USA','https://www.parrot.com/en/drones/anafi-usa/technical-specifications']]],
+ ['Parrot ANAFI UKR GOV',[['Adorama – $16.910','https://www.adorama.com/parrot-anafi-ukr-gov-drone-skycontroller/p/parpf728450']],[['Parrot ANAFI UKR','https://www.parrot.com/en/anafi-ukr-technical-specifications'],['Bài đánh giá','https://advexure.com/blogs/news/parrot-anafi-ukr-review']]],
+ ['Skydio X10',[['Adorama – kit $21.000','https://www.adorama.com/psdr4est2ilg.html'],['Adorama VT300-L','https://www.adorama.com/skydio-x10-drone-cellular-5g-vt300-l/p/skyd4evh2il']],[['Skydio X10','https://www.skydio.com/x10'],['Thông số','https://skydio.com/x10/technical-specs']]],
+ ['RTR HERA',[['RMUS – HERA','https://reach.dog/shop/rmus-unmanned-solutions-drone-robotics-sales-training-and-support/products/realtime-robotics-hera-ndaa-compliant-drone'],['Bộ cảnh sát – $35.000','https://reach.dog/shop/rmus-unmanned-solutions-drone-robotics-sales-training-and-support/products/rmus-heavy-duty-police-drone'],['HeraSight LR – $15.999','https://reach.dog/shop/rmus-unmanned-solutions-drone-robotics-sales-training-and-support/products/realtime-robotics-hera-sight-lr-payload']],[['Armada','https://armadainternational.com/?p=15944']]],
+ ['MiSmart / Grobot',[],[['An ninh Thủ đô','https://anninhthudo.vn/cong-an-ha-noi-tuan-tra-bang-uav-make-in-viet-nam-dot-pha-quan-tri-giao-thong-va-trat-tu-do-thi-post660666.antd'],['Đại biểu Nhân dân','https://daibieunhandan.vn/xay-dung-la-chan-thep-tren-bau-troi-thu-do-khi-cong-nghe-make-in-vietnam-go-bo-diem-mu-an-ninh-do-thi-10429469.html'],['Báo Mới','https://baomoi.com/uav-ho-tro-giam-sat-an-ninh-trat-tu-ven-ho-tay-c55301697.epi']]]
+];
+const a=x=>x.length?x.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(''):'Liên hệ trực tiếp xin báo giá';
+document.querySelector('#lnk tbody').innerHTML=L.map(([n,s,h])=>`<tr><td class="name">${esc(n)}</td><td>${a(s)}</td><td>${a(h)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
